@@ -44,6 +44,16 @@ void Image::SetPixel(const int x, const int y, const double red, const double gr
 	m_bChannel.at(x).at(y) = blue;
 }
 
+// Functions to return the dimensions of the image.
+int Image::GetXSize()
+{
+	return m_xSize;
+}
+int Image::GetYSize()
+{
+	return m_ySize;
+}
+
 // Function to generate the display.
 void Image::Display()
 {

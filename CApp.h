@@ -3,6 +3,8 @@
 
 #include <SDL.h>
 #include "./RayTrace/Image.hpp"
+#include "./RayTrace/scene.hpp"
+#include "./RayTrace/camera.hpp"
 
 class CApp
 {
@@ -17,8 +19,14 @@ class CApp
 		void OnExit();
 		
 	private:
+		void PrintVector(const qbVector<double> &inputVector);
+		
+	private:
 		// An instance of Image to store the image.
 		Image m_image;
+		
+		// An instance of the scene class.
+		RT::Scene m_scene;	
 	
 		// SDL2 stuff.
 		bool isRunning;
