@@ -1,5 +1,4 @@
 #include "Image.hpp"
-#include <fstream>
 #include <cstring>
 
 // The default constructor.
@@ -17,13 +16,13 @@ Image::~Image()
 		SDL_DestroyTexture(m_pTexture);
 }
 
-// Function to initialize.
-void Image::Initialize(const int xSize, const int ySize, SDL_Renderer* pRenderer)
+// Function to inialize.
+void Image::Initialize(const int xSize, const int ySize, SDL_Renderer *pRenderer)
 {
-	// Resize image data arrays.
-	m_rChannel.resize(xSize, std::vector<double>(ySize, 0));
-	m_gChannel.resize(xSize, std::vector<double>(ySize, 0));
-	m_bChannel.resize(xSize, std::vector<double>(ySize, 0));
+	// Resize the image arrays.
+	m_rChannel.resize(xSize, std::vector<double>(ySize, 0.0));
+	m_gChannel.resize(xSize, std::vector<double>(ySize, 0.0));
+	m_bChannel.resize(xSize, std::vector<double>(ySize, 0.0));
 	
 	// Store the dimensions.
 	m_xSize = xSize;
@@ -33,7 +32,7 @@ void Image::Initialize(const int xSize, const int ySize, SDL_Renderer* pRenderer
 	m_pRenderer = pRenderer;
 	
 	// Initialise the texture.
-	InitTexture();	
+	InitTexture();
 }
 
 // Function to set pixels.
@@ -44,7 +43,7 @@ void Image::SetPixel(const int x, const int y, const double red, const double gr
 	m_bChannel.at(x).at(y) = blue;
 }
 
-// Functions to return the dimensions of the image.
+// Function to return the dimensions of the image.
 int Image::GetXSize()
 {
 	return m_xSize;
@@ -72,25 +71,25 @@ void Image::Display()
 	}
 	
 	// Update the texture with the pixel buffer.
-	SDL_UpdateTexture(m_pTexture, NULL, tempPixels, m_xSize * sizeof(Uint32));	
+	SDL_UpdateTexture(m_pTexture, NULL, tempPixels, m_xSize * sizeof(Uint32));
 	
-	// Destroy the pixel buffer.
+	// Delete the pixel buffer.
 	delete[] tempPixels;
 	
 	// Copy the texture to the renderer.
 	SDL_Rect srcRect, bounds;
 	srcRect.x = 0;
 	srcRect.y = 0;
-	srcRect.w = 1280;
-	srcRect.h = 720;
+	srcRect.w = m_xSize;
+	srcRect.h = m_ySize;
 	bounds = srcRect;
-	SDL_RenderCopy(m_pRenderer, m_pTexture, &srcRect, &bounds);	
+	SDL_RenderCopy(m_pRenderer, m_pTexture, &srcRect, &bounds);
 }
 
-// Function to return the image as an SDL2 texture.
+// Function to initialize the texture.
 void Image::InitTexture()
 {
-	// Initialise the texture.
+	// Initialize the texture.
 	Uint32 rmask, gmask, bmask, amask;
 	
 	#if SDL_BYTEORDER == SDL_BIG_ENDIAN
@@ -105,29 +104,52 @@ void Image::InitTexture()
     amask = 0xff000000;
 	#endif
 	
-	// Delete any previously created texture before we create a new one.
+	// Delete any previously created texture.
 	if (m_pTexture != NULL)
 		SDL_DestroyTexture(m_pTexture);
-	
+		
 	// Create the texture that will store the image.
 	SDL_Surface *tempSurface = SDL_CreateRGBSurface(0, m_xSize, m_ySize, 32, rmask, gmask, bmask, amask);
 	m_pTexture = SDL_CreateTextureFromSurface(m_pRenderer, tempSurface);
-	SDL_FreeSurface(tempSurface);	
+	SDL_FreeSurface(tempSurface);		
 }
 
-// Function to convert color to Uint32
+// Function to convert colours to Uint32
 Uint32 Image::ConvertColor(const double red, const double green, const double blue)
 {
-	// Convert colours to unsigned char.
+	// Convert the colours to unsigned integers.
 	unsigned char r = static_cast<unsigned char>(red);
 	unsigned char g = static_cast<unsigned char>(green);
 	unsigned char b = static_cast<unsigned char>(blue);
-
+	
 	#if SDL_BYTEORDER == SDL_BIG_ENDIAN
-		Uint32 pixelColor = (b << 24) + (g << 16) + (r << 8) + 255;
+		Uint32 pixelColor = (r << 24) + (g << 16) + (b << 8) + 255;
 	#else
 		Uint32 pixelColor = (255 << 24) + (r << 16) + (g << 8) + b;
 	#endif
 	
 	return pixelColor;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

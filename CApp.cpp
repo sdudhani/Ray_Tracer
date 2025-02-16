@@ -1,3 +1,5 @@
+// CApp.cpp
+
 #include "CApp.h"
 #include "./RayTrace/qbLinAlg/qbVector.h"
 
@@ -16,38 +18,27 @@ bool CApp::OnInit()
 		return false;
 	}
 	
-	pWindow = SDL_CreateWindow("RayTracer", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 1280, 720, SDL_WINDOW_SHOWN);
+	pWindow = SDL_CreateWindow("RayTracer - Don't forget to subscribe!", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 1280, 720, SDL_WINDOW_SHOWN);
 	
 	if (pWindow != NULL)
 	{
-		// Initialise the renderer.
 		pRenderer = SDL_CreateRenderer(pWindow, -1, 0);
 		
-		// Initialise the Image instance.
+		// Intialize the Image instance.
 		m_image.Initialize(1280, 720, pRenderer);
 		
-		// Test the camera class.
-		RT::Camera testCamera;
-		testCamera.SetPosition(qbVector<double>(std::vector<double>{0.0, 0.0, 0.0}));
-		testCamera.SetLookAt(qbVector<double>(std::vector<double>{0.0, 2.0, 0.0}));
-		testCamera.SetUp(qbVector<double>(std::vector<double>{0.0, 0.0, 1.0}));
-		testCamera.SetLength(1.0);
-		testCamera.SetHorzSize(1.0);
-		testCamera.SetAspect(1.0);
-		testCamera.UpdateCameraGeometry();
+		// Set the background color to white.
+		SDL_SetRenderDrawColor(pRenderer, 255, 255, 255, 255);
+		SDL_RenderClear(pRenderer);
 		
-		// Get the screen centre and U,V vectors and display.
-		auto screenCentre = testCamera.GetScreenCentre();
-		auto screenU = testCamera.GetU();
-		auto screenV = testCamera.GetV();
+		// Render the scene.
+		m_scene.Render(m_image);
 		
-		// And display to the terminal.
-		std::cout << "Camera screen centre:" << std::endl;
-		PrintVector(screenCentre);
-		std::cout << "\nCamera U vector:" << std::endl;
-		PrintVector(screenU);
-		std::cout << "\nCamera V vector:" << std::endl;
-		PrintVector(screenV);
+		// Display the image.
+		m_image.Display();
+		
+		// Show the result.
+		SDL_RenderPresent(pRenderer);
 		
 	}
 	else
@@ -77,9 +68,6 @@ int CApp::OnExecute()
 		OnLoop();
 		OnRender();
 	}
-	
-	OnExit();
-	return 0;
 }
 
 void CApp::OnEvent(SDL_Event *event)
@@ -97,18 +85,18 @@ void CApp::OnLoop()
 
 void CApp::OnRender()
 {
-	// Set the background colour to white.
-	SDL_SetRenderDrawColor(pRenderer, 255, 255, 255, 255);
-	SDL_RenderClear(pRenderer);
+	// Set the background color to white.
+	//SDL_SetRenderDrawColor(pRenderer, 255, 255, 255, 255);
+	//SDL_RenderClear(pRenderer);
 	
 	// Render the scene.
-	m_scene.Render(m_image);
+	//m_scene.Render(m_image);
 	
 	// Display the image.
-	m_image.Display();
+	//m_image.Display();
 	
 	// Show the result.
-	SDL_RenderPresent(pRenderer);
+	//SDL_RenderPresent(pRenderer);
 }
 
 void CApp::OnExit()
@@ -124,11 +112,25 @@ void CApp::OnExit()
 void CApp::PrintVector(const qbVector<double> &inputVector)
 {
 	int nRows = inputVector.GetNumDims();
-	for (int row = 0; row<nRows; ++row)
-  {
-  std::cout << std::fixed << std::setprecision(3) << inputVector.GetElement(row) << std::endl;
-	} 	
+	for (int row=0; row<nRows; ++row)
+	{
+		std::cout << std::fixed << std::setprecision(3) << inputVector.GetElement(row) << std::endl;
+	}
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -1,25 +1,23 @@
 #ifndef RT_FRAMEBUFFER_IMAGE_H
 #define RT_FRAMEBUFFER_IMAGE_H
 
+#include <string>
 #include <vector>
 #include <SDL.h>
 
 class Image
 {
 	public:
-		// Constructor.
-		/* Note that we don't actually have to declare a default constructor. As we have no other constructors,
-			the compiler would take of this for us. However, we later went on to define another constructor, we would
-			also need to manually define the default constructor, so I always think it makes sense to just do it. */
+		// The constructor.
 		Image();
-		
-		// Destructor.
-		~Image();
-		
-		// Function to initialize.
-		void Initialize(const int xSize, const int ySize, SDL_Renderer *pRenderer);
 	
-		// Function to set pixels.
+		// The destructor.
+		~Image();
+	
+		// Function to initialise.
+		void Initialize(const int xSize, const int ySize, SDL_Renderer *pRenderer);
+		
+		// Function to set the colour of a pixel.
 		void SetPixel(const int x, const int y, const double red, const double green, const double blue);
 		
 		// Function to return the image for display.
@@ -28,7 +26,7 @@ class Image
 		// Functions to return the dimensions of the image.
 		int GetXSize();
 		int GetYSize();
-		
+	
 	private:
 		Uint32 ConvertColor(const double red, const double green, const double blue);
 		void InitTexture();
@@ -39,7 +37,7 @@ class Image
 		std::vector<std::vector<double>> m_gChannel;
 		std::vector<std::vector<double>> m_bChannel;
 		
-		// And store the size of the image.
+		// Store the dimensions of the image.
 		int m_xSize, m_ySize;
 		
 		// SDL2 stuff.
@@ -49,3 +47,20 @@ class Image
 };
 
 #endif
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

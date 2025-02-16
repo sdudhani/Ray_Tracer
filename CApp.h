@@ -22,17 +22,17 @@ class CApp
 		void PrintVector(const qbVector<double> &inputVector);
 		
 	private:
-		// An instance of Image to store the image.
+		// An instance of the Image class to store the image.
 		Image m_image;
 		
 		// An instance of the scene class.
-		RT::Scene m_scene;	
-	
+		RT::Scene m_scene;
+		
 		// SDL2 stuff.
 		bool isRunning;
 		SDL_Window *pWindow;
 		SDL_Renderer *pRenderer;
-
+		
 };
 
 #endif
