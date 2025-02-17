@@ -3,11 +3,13 @@
 #ifndef SCENE_H
 #define SCENE_H
 
+#include <memory>
 #include <vector>
 #include <SDL.h>
 #include "Image.hpp"
 #include "camera.hpp"
 #include "objsphere.hpp"
+#include "pointlight.hpp"
 
 namespace RT
 {
@@ -28,10 +30,11 @@ namespace RT
 			// The camera that we will use.
 			RT::Camera m_camera;
 			
-			// A unit sphere on the origin, for testing.
-			RT::ObjSphere m_testSphere;
+			// The list of objects in the scene.
+			std::vector<std::shared_ptr<RT::ObjectBase>> m_objectList;
 	
-	
+			// The list of lights in the scene.
+			std::vector<std::shared_ptr<RT::LightBase>> m_lightList;
 	};
 }
 

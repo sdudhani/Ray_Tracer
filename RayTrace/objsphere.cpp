@@ -59,6 +59,11 @@ bool RT::ObjSphere::TestIntersection(const RT::Ray &castRay, qbVector<double> &i
 			{
 				intPoint = castRay.m_point1 + (vhat * t2);
 			}
+			
+			// Compute the local normal (easy for a sphere at the origin!).
+			localNormal = intPoint;
+			localNormal.Normalize();
+			
 		}
 		
 		return true;

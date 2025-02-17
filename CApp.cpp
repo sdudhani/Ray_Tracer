@@ -68,6 +68,9 @@ int CApp::OnExecute()
 		OnLoop();
 		OnRender();
 	}
+	
+	OnExit();
+	return 0;
 }
 
 void CApp::OnEvent(SDL_Event *event)
