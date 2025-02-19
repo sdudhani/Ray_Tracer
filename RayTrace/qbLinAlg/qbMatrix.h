@@ -1,6 +1,4 @@
 // This file is part of the qbLinAlg linear algebra library.
-// Copyright (c) 2021 Michael Bennett
-// MIT license
 
 #ifndef QBMATRIX2_H
 #define QBMATRIX2_H
@@ -550,9 +548,9 @@ qbMatrix2<T> qbMatrix2<T>::operator= (const qbMatrix2<T> &rhs)
 		m_matrixData = new T[m_nElements];
 		for (int i=0; i<m_nElements; i++)
 			m_matrixData[i] = rhs.m_matrixData[i];	
-			
-		return *this;
 	}
+	
+	return *this;
 }
 
 /* **************************************************************************************************

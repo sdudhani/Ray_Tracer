@@ -23,6 +23,11 @@ bool RT::ObjectBase::TestIntersection(const Ray &castRay, qbVector<double> &intP
 	return false;
 }
 
+void RT::ObjectBase::SetTransformMatrix(const RT::GTform &transformMatrix)
+{
+	m_transformMatrix = transformMatrix;
+}
+
 // Function to test whether two floating-point numbers are close to being equal.
 bool RT::ObjectBase::CloseEnough(const double f1, const double f2)
 {
