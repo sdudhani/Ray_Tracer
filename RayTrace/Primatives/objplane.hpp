@@ -4,7 +4,7 @@
 #define OBJPLANE_H
 
 #include "objectbase.hpp"
-#include "gtfm.hpp"
+#include "../gtfm.hpp"
 
 namespace RT
 {

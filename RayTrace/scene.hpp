@@ -8,9 +8,9 @@
 #include <SDL.h>
 #include "Image.hpp"
 #include "camera.hpp"
-#include "objsphere.hpp"
-#include "objplane.hpp"
-#include "pointlight.hpp"
+#include "./Primatives/objsphere.hpp"
+#include "./Primatives/objplane.hpp"
+#include "./Lights/pointlight.hpp"
 
 namespace RT
 {
@@ -22,6 +22,11 @@ namespace RT
 			
 			// Function to perform the rendering.
 			bool Render(Image &outputImage);
+			
+			// Function to cast a ray into the scene.
+			bool CastRay(	RT::Ray &castRay, std::shared_ptr<RT::ObjectBase> &closestObject,
+										qbVector<double> &closestIntPoint, qbVector<double> &closestLocalNormal,
+										qbVector<double> &closestLocalColor);
 			
 		// Private functions.
 		private:

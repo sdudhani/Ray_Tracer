@@ -8,7 +8,10 @@ CXXFLAGS = -std=c++17 -Ofast $(SDL2_CFLAGS)
 
 objects =       main.o \
                 CApp.o \
-                $(patsubst %.cpp,%.o,$(wildcard ./RayTrace/*.cpp))
+                $(patsubst %.cpp,%.o,$(wildcard ./RayTrace/*.cpp)) \
+                $(patsubst %.cpp,%.o,$(wildcard ./RayTrace/Primatives/*.cpp)) \
+                $(patsubst %.cpp,%.o,$(wildcard ./RayTrace/Lights/*.cpp)) \
+                $(patsubst %.cpp,%.o,$(wildcard ./RayTrace/Materials/*.cpp))
 
 rebuildables = $(objects) $(linkTarget)
 
