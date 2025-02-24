@@ -10,6 +10,8 @@
 #include "camera.hpp"
 #include "./Primatives/objsphere.hpp"
 #include "./Primatives/objplane.hpp"
+#include "./Primatives/cylinder.hpp"
+#include "./Primatives/cone.hpp"
 #include "./Lights/pointlight.hpp"
 
 namespace RT

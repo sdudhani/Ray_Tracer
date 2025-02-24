@@ -6,93 +6,135 @@
 // The constructor.
 RT::Scene::Scene()
 {
-	// Create some materials.
-	auto testMaterial = std::make_shared<RT::SimpleMaterial> (RT::SimpleMaterial());
-	auto testMaterial2 = std::make_shared<RT::SimpleMaterial> (RT::SimpleMaterial());
-	auto testMaterial3 = std::make_shared<RT::SimpleMaterial> (RT::SimpleMaterial());
-	auto floorMaterial = std::make_shared<RT::SimpleMaterial> (RT::SimpleMaterial());
-	
-	// Setup the materials.
-	testMaterial -> m_baseColor = qbVector<double>{std::vector<double>{0.25, 0.5, 0.8}};
-	testMaterial -> m_reflectivity = 0.1;
-	testMaterial -> m_shininess = 10.0;
-	
-	testMaterial2 -> m_baseColor = qbVector<double>{std::vector<double>{1.0, 0.5, 0.0}};
-	testMaterial2 -> m_reflectivity = 0.75;
-	testMaterial2 -> m_shininess = 10.0;
-	
-	testMaterial3 -> m_baseColor = qbVector<double>{std::vector<double>{1.0, 0.8, 0.0}};
-	testMaterial3 -> m_reflectivity = 0.25;
-	testMaterial3 -> m_shininess = 10.0;
-	
-	floorMaterial -> m_baseColor = qbVector<double>{std::vector<double>{1.0, 1.0, 1.0}};
-	floorMaterial -> m_reflectivity = 0.5;
-	floorMaterial -> m_shininess = 0.0;
-	
 	// Configure the camera.
-	m_camera.SetPosition(	qbVector<double>{std::vector<double> {0.0, -10.0, -2.0}} );
+	//m_camera.SetPosition(	qbVector<double>{std::vector<double> {3.0, -3.75, -3.0}} );
+	m_camera.SetPosition(	qbVector<double>{std::vector<double> {3.0, -5.0, -2.0}} );
 	m_camera.SetLookAt	( qbVector<double>{std::vector<double> {0.0, 0.0, 0.0}} );
 	m_camera.SetUp			( qbVector<double>{std::vector<double> {0.0, 0.0, 1.0}} );
-	m_camera.SetHorzSize(0.25);
+	m_camera.SetHorzSize(0.75);
 	m_camera.SetAspect(16.0 / 9.0);
+	//m_camera.SetAspect(1.0);
 	m_camera.UpdateCameraGeometry();
+
+	// Create some materials.
+	auto silverMetal = std::make_shared<RT::SimpleMaterial> (RT::SimpleMaterial());
+	auto goldMetal = std::make_shared<RT::SimpleMaterial> (RT::SimpleMaterial());
+	auto blueDiffuse = std::make_shared<RT::SimpleMaterial> (RT::SimpleMaterial());
+	auto yellowDiffuse = std::make_shared<RT::SimpleMaterial> (RT::SimpleMaterial());
+	auto orangeDiffuse = std::make_shared<RT::SimpleMaterial> (RT::SimpleMaterial());
+	auto floorMaterial = std::make_shared<RT::SimpleMaterial> (RT::SimpleMaterial());
+	auto wallMaterial = std::make_shared<RT::SimpleMaterial> (RT::SimpleMaterial());
 	
-	// Construct a test sphere.
-	m_objectList.push_back(std::make_shared<RT::ObjSphere> (RT::ObjSphere()));
-	m_objectList.push_back(std::make_shared<RT::ObjSphere> (RT::ObjSphere()));
-	m_objectList.push_back(std::make_shared<RT::ObjSphere> (RT::ObjSphere()));
+	// Setup the materials.
+	silverMetal -> m_baseColor = qbVector<double>{std::vector<double>{0.5, 0.5, 0.8}};
+	silverMetal -> m_reflectivity = 0.5;
+	silverMetal -> m_shininess = 20.0;
 	
-	// Construct a test plane.
-	m_objectList.push_back(std::make_shared<RT::ObjPlane> (RT::ObjPlane()));
-	m_objectList.at(3) -> m_baseColor = qbVector<double>{std::vector<double> {0.5, 0.5, 0.5}};
+	goldMetal -> m_baseColor = qbVector<double>{std::vector<double>{0.8, 0.8, 0.3}};
+	goldMetal -> m_reflectivity = 0.25;
+	goldMetal -> m_shininess = 20.0;
 	
-	// Define a transform for the plane.
-	RT::GTform planeMatrix;
-	planeMatrix.SetTransform(	qbVector<double>{std::vector<double>{0.0, 0.0, 0.75}},
-														qbVector<double>{std::vector<double>{0.0, 0.0, 0.0}},
-														qbVector<double>{std::vector<double>{4.0, 4.0, 1.0}});
-	m_objectList.at(3) -> SetTransformMatrix(planeMatrix);
+	blueDiffuse -> m_baseColor = qbVector<double>{std::vector<double>{0.2, 0.2, 0.8}};
+	blueDiffuse -> m_reflectivity = 0.05;
+	blueDiffuse -> m_shininess = 5.0;
 	
-	// Modify the spheres.
-	RT::GTform testMatrix1, testMatrix2, testMatrix3;
-	testMatrix1.SetTransform(	qbVector<double>{std::vector<double>{-1.5, 0.0, 0.0}},
-														qbVector<double>{std::vector<double>{0.0, 0.0, 0.0}},
-														qbVector<double>{std::vector<double>{0.5, 0.5, 0.5}});
-														
-	testMatrix2.SetTransform(	qbVector<double>{std::vector<double>{0.0, 0.0, 0.0}},
-														qbVector<double>{std::vector<double>{0.0, 0.0, 0.0}},
-														qbVector<double>{std::vector<double>{0.5, 0.5, 0.5}});
-														
-	testMatrix3.SetTransform(	qbVector<double>{std::vector<double>{1.5, 0.0, 0.0}},
-														qbVector<double>{std::vector<double>{0.0, 0.0, 0.0}},
-														qbVector<double>{std::vector<double>{0.5, 0.5, 0.5}});
-														
-	m_objectList.at(0) -> SetTransformMatrix(testMatrix1);
-	m_objectList.at(1) -> SetTransformMatrix(testMatrix2);
-	m_objectList.at(2) -> SetTransformMatrix(testMatrix3);
+	yellowDiffuse -> m_baseColor = qbVector<double>{std::vector<double>{0.8, 0.8, 0.2}};
+	yellowDiffuse -> m_reflectivity = 0.05;
+	yellowDiffuse -> m_shininess = 5.0;
 	
-	m_objectList.at(0) -> m_baseColor = qbVector<double>{std::vector<double>{0.25, 0.5, 0.8}};
-	m_objectList.at(1) -> m_baseColor = qbVector<double>{std::vector<double>{1.0, 0.5, 0.0}};
-	m_objectList.at(2) -> m_baseColor = qbVector<double>{std::vector<double>{1.0, 0.8, 0.0}};
+	orangeDiffuse -> m_baseColor = qbVector<double>{std::vector<double>{1.0, 0.5, 0.0}};
+	orangeDiffuse -> m_reflectivity = 0.05;
+	orangeDiffuse -> m_shininess = 5.0;
 	
-	// Assign materials to objects.
-	m_objectList.at(0) -> AssignMaterial(testMaterial3);
-	m_objectList.at(1) -> AssignMaterial(testMaterial);
-	m_objectList.at(2) -> AssignMaterial(testMaterial2);
-	m_objectList.at(3) -> AssignMaterial(floorMaterial);
+	floorMaterial -> m_baseColor = qbVector<double>{std::vector<double>{1.0, 1.0, 1.0}};
+	floorMaterial -> m_reflectivity = 0.0;
+	floorMaterial -> m_shininess = 0.0;
 	
-	// Construct a test light.
+	wallMaterial -> m_baseColor = qbVector<double>{std::vector<double>{1.0, 0.125, 0.125}};
+	wallMaterial -> m_reflectivity = 0.75;
+	wallMaterial -> m_shininess = 0.0;
+	
+	// Create and setup objects.
+	auto cone = std::make_shared<RT::Cone> (RT::Cone());
+	cone -> SetTransformMatrix(RT::GTform {	qbVector<double>{std::vector<double>{0.0, 0.0, -0.5}},
+																						qbVector<double>{std::vector<double>{0.0, 0.0, 0.0}},
+																						qbVector<double>{std::vector<double>{1.0, 1.0, 2.0}}});
+	cone -> AssignMaterial(silverMetal);
+	
+	auto leftSphere = std::make_shared<RT::ObjSphere> (RT::ObjSphere());
+	leftSphere -> SetTransformMatrix(RT::GTform {	qbVector<double>{std::vector<double>{1.5, -2.0, 0.5}},
+																									qbVector<double>{std::vector<double>{0.0, 0.0, 0.0}},
+																									qbVector<double>{std::vector<double>{0.5, 0.5, 0.5}}});
+	leftSphere -> AssignMaterial(blueDiffuse);
+	
+	auto rightSphere = std::make_shared<RT::ObjSphere> (RT::ObjSphere());
+	rightSphere -> SetTransformMatrix(RT::GTform {qbVector<double>{std::vector<double>{1.5, 0.0, 0.0}},
+																									qbVector<double>{std::vector<double>{0.0, 0.0, 0.0}},
+																									qbVector<double>{std::vector<double>{1.0, 1.0, 1.0}}});
+	rightSphere -> AssignMaterial(yellowDiffuse);
+	
+	auto topSphere = std::make_shared<RT::ObjSphere> (RT::ObjSphere());
+	topSphere -> SetTransformMatrix(RT::GTform {	qbVector<double>{std::vector<double>{0.0, 0.0, -1.0}},
+																									qbVector<double>{std::vector<double>{0.0, 0.0, 0.0}},
+																									qbVector<double>{std::vector<double>{0.5, 0.5, 0.5}}});
+	topSphere -> AssignMaterial(orangeDiffuse);
+	
+	auto floor = std::make_shared<RT::ObjPlane> (RT::ObjPlane());
+	floor -> SetTransformMatrix(RT::GTform {	qbVector<double>{std::vector<double>{0.0, 0.0, 1.0}},
+																							qbVector<double>{std::vector<double>{0.0, 0.0, 0.0}},
+																							qbVector<double>{std::vector<double>{16.0, 16.0, 1.0}}});
+	floor -> AssignMaterial(floorMaterial);
+	
+	auto leftWall = std::make_shared<RT::ObjPlane> (RT::ObjPlane());
+	leftWall -> SetTransformMatrix(RT::GTform {	qbVector<double>{std::vector<double>{-4.0, 0.0, 0.0}},
+																								qbVector<double>{std::vector<double>{0.0, -M_PI/2.0, -M_PI/2.0}},
+																								qbVector<double>{std::vector<double>{16.0, 16.0, 1.0}}});
+	leftWall -> AssignMaterial(wallMaterial);
+	
+	auto backWall = std::make_shared<RT::ObjPlane> (RT::ObjPlane());
+	backWall -> SetTransformMatrix(RT::GTform {	qbVector<double>{std::vector<double>{0.0, 4.0, 0.0}},
+																								qbVector<double>{std::vector<double>{-M_PI/2.0, 0.0, 0.0}},
+																								qbVector<double>{std::vector<double>{16.0, 16.0, 1.0}}});
+	backWall -> AssignMaterial(wallMaterial);
+	
+	auto cylinder1 = std::make_shared<RT::Cylinder> (RT::Cylinder());
+	cylinder1 -> SetTransformMatrix(RT::GTform {	qbVector<double>{std::vector<double>{-1.5, -2.0, 1.0}},
+																									qbVector<double>{std::vector<double>{0.0, -M_PI/2.0, 0.0}},
+																									qbVector<double>{std::vector<double>{0.25, 0.25, 1.0}}});
+	cylinder1 -> AssignMaterial(goldMetal);
+	
+	auto cylinder2 = std::make_shared<RT::Cylinder> (RT::Cylinder());
+	cylinder2 -> SetTransformMatrix(RT::GTform {	qbVector<double>{std::vector<double>{-1.0, -2.0, 0.0}},
+																									qbVector<double>{std::vector<double>{0.0, 0.0, 0.0}},
+																									qbVector<double>{std::vector<double>{0.25, 0.25, 1.0}}});
+	cylinder2 -> AssignMaterial(silverMetal);
+	
+	auto cone2 = std::make_shared<RT::Cone> (RT::Cone());
+	cone2 -> SetTransformMatrix(RT::GTform {	qbVector<double>{std::vector<double>{0.0, -1.0, 0.0}},
+																							qbVector<double>{std::vector<double>{M_PI/4.0, 0.0, 0.0}},
+																							qbVector<double>{std::vector<double>{0.5, 0.5, 1.0}}});
+	cone2 -> AssignMaterial(goldMetal);
+
+	// Put the objects into the scene.	
+	m_objectList.push_back(cone);
+	m_objectList.push_back(leftSphere);
+	m_objectList.push_back(rightSphere);
+	m_objectList.push_back(topSphere);
+	m_objectList.push_back(floor);
+	m_objectList.push_back(leftWall);
+	m_objectList.push_back(backWall);
+	m_objectList.push_back(cylinder1);
+	m_objectList.push_back(cylinder2);
+	m_objectList.push_back(cone2);
+	
+	// Construct and setup the lights.
 	m_lightList.push_back(std::make_shared<RT::PointLight> (RT::PointLight()));
-	m_lightList.at(0) -> m_location = qbVector<double> {std::vector<double> {5.0, -10.0, -5.0}};
-	m_lightList.at(0) -> m_color = qbVector<double> {std::vector<double> {0.0, 0.0, 1.0}};
+	m_lightList.at(0) -> m_location = qbVector<double> {std::vector<double> {3.0, -10.0, -5.0}};
+	m_lightList.at(0) -> m_color = qbVector<double> {std::vector<double> {1.0, 1.0, 1.0}};
 	
 	m_lightList.push_back(std::make_shared<RT::PointLight> (RT::PointLight()));
-	m_lightList.at(1) -> m_location = qbVector<double> {std::vector<double> {-5.0, -10.0, -5.0}};
-	m_lightList.at(1) -> m_color = qbVector<double> {std::vector<double> {1.0, 0.0, 0.0}};
-	
-	m_lightList.push_back(std::make_shared<RT::PointLight> (RT::PointLight()));
-	m_lightList.at(2) -> m_location = qbVector<double> {std::vector<double> {0.0, -10.0, -5.0}};
-	m_lightList.at(2) -> m_color = qbVector<double> {std::vector<double> {0.0, 1.0, 0.0}};
+	m_lightList.at(1) -> m_location = qbVector<double> {std::vector<double> {0.0, -10.0, -5.0}};
+	m_lightList.at(1) -> m_color = qbVector<double> {std::vector<double> {1.0, 1.0, 1.0}};
 }
 
 // Function to perform the rendering.
