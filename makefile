@@ -11,7 +11,8 @@ objects =       main.o \
                 $(patsubst %.cpp,%.o,$(wildcard ./RayTrace/*.cpp)) \
                 $(patsubst %.cpp,%.o,$(wildcard ./RayTrace/Primatives/*.cpp)) \
                 $(patsubst %.cpp,%.o,$(wildcard ./RayTrace/Lights/*.cpp)) \
-                $(patsubst %.cpp,%.o,$(wildcard ./RayTrace/Materials/*.cpp))
+                $(patsubst %.cpp,%.o,$(wildcard ./RayTrace/Materials/*.cpp)) \
+                $(patsubst %.cpp,%.o,$(wildcard ./RayTrace/Textures/*.cpp))
 
 rebuildables = $(objects) $(linkTarget)
 

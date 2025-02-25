@@ -163,6 +163,13 @@ bool RT::MaterialBase::CastRay( const RT::Ray &castRay, const std::vector<std::s
 	return intersectionFound;
 }
 
+// Function to assign a texture.
+void RT::MaterialBase::AssignTexture(const std::shared_ptr<RT::Texture::TextureBase> &inputTexture)
+{
+	m_textureList.push_back(inputTexture);
+	m_hasTexture = true;
+}
+
 
 
 
