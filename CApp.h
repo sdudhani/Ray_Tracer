@@ -7,6 +7,7 @@
 #include "./RayTrace/camera.hpp"
 #include "./RayTrace/Textures/flat.hpp"
 #include "./RayTrace/Textures/checker.hpp"
+#include "./RayTrace/Textures/image.hpp"
 
 class CApp
 {

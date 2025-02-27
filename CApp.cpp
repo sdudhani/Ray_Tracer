@@ -38,9 +38,10 @@ bool CApp::OnInit()
 		m_scene.Render(m_image);
 		
 		// Setup a texture.
-		/*RT::Texture::Checker testTexture;
+		/*RT::Texture::Image testTexture;
+		testTexture.LoadImage("testImage.bmp");
 		testTexture.SetTransform(	qbVector<double>{std::vector<double>{0.0, 0.0}},
-															M_PI/4.0,
+															0.0,
 															qbVector<double>{std::vector<double>{4.0, 4.0}}	);
 															
 		// Render the texture.
